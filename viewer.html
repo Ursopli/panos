@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panorama Viewer</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@photo-sphere-viewer/core@5/index.min.css" />
+  <style>
+    html, body, #viewer {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      background: #111;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body>
+  <div id="viewer"></div>
+  <script type="module">
+    import { Viewer } from 'https://esm.sh/@photo-sphere-viewer/core@5';
+
+    const params = new URLSearchParams(window.location.search);
+    const imgUrl = params.get('img');
+
+    if (!imgUrl) {
+      document.getElementById('viewer').innerHTML =
+        '<p style="color:#fff;font-family:sans-serif;padding:2rem;">Kein Bild angegeben. Nutze ?img=URL</p>';
+    } else {
+      new Viewer({
+        container: document.querySelector('#viewer'),
+        panorama: imgUrl,
+        fisheye: false,
+        navbar: ['zoom', 'fullscreen'],
+        minFov: 30,
+        maxFov: 90,
+        mousemove: true,
+        touchmoveTwoFingers: false
+      });
+    }
+  </script>
+</body>
+</html>
